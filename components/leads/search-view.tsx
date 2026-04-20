@@ -212,20 +212,20 @@ export function SearchView({ plan, initialCredits }: Props) {
       className="flex flex-col lg:flex-row gap-6 p-6 min-h-full"
     >
       {/* ── Search Form Panel ── */}
-      <Card className="lg:w-80 shrink-0 h-fit lg:sticky lg:top-6">
-        <div className="relative overflow-hidden rounded-t-xl border-b border-violet-200/60"
+      <Card className="lg:w-80 shrink-0 h-fit lg:sticky lg:top-6 p-0 gap-0">
+        <div className="relative overflow-hidden border-b border-violet-200/60"
           style={{ background: 'linear-gradient(135deg,#f5f3ff 0%,#ede9fe 50%,#faf5ff 100%)' }}
         >
           <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full opacity-20"
             style={{ background: 'radial-gradient(circle,#7c3aed,transparent)' }} />
-          <CardHeader className="pb-3 relative z-10">
+          <CardHeader className="pb-4 pt-4 relative z-10">
             <CardTitle className="text-base flex items-center gap-2 text-violet-900">
               <Search className="h-4 w-4 text-violet-600" />
               Search Filters
             </CardTitle>
           </CardHeader>
         </div>
-        <CardContent>
+        <CardContent className="pt-4">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             {/* --- SECTION: Core Targeting --- */}
             <div className="space-y-4">

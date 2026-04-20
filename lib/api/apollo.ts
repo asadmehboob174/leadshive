@@ -35,16 +35,23 @@ export async function searchApollo(
   let errorCode: string | undefined
 
   try {
-    const body = {
-      // Keyword-tag filter drives Apollo's company-industry matching.
-      // Empty q_organization_industry_tag_ids was the bug: no industry filter at all.
-      q_organization_keyword_tags: params.industry,
-      person_titles: params.jobTitles,
-      person_locations: params.country.map((c) => countryName(c)),
-      organization_locations: params.country.map((c) => countryName(c)),
-      organization_num_employees_ranges: params.companySize ?? [],
+    const body: Record<string, any> = {
       per_page: Math.min(limit, 25),
       page: 1,
+    }
+
+    if (params.industry?.length) {
+      body.q_organization_keyword_tags = params.industry
+    }
+    if (params.jobTitles?.length) {
+      body.person_titles = params.jobTitles
+    }
+    if (params.country?.length) {
+      body.person_locations = params.country.map((c) => countryName(c))
+      body.organization_locations = params.country.map((c) => countryName(c))
+    }
+    if (params.companySize?.length) {
+      body.organization_num_employees_ranges = params.companySize
     }
 
     const res = await fetch(`${APOLLO_BASE}/mixed_people/search`, {
@@ -113,15 +120,19 @@ export async function searchPeopleByCompany(
   let errorCode: string | undefined
 
   try {
+    const body: Record<string, any> = {
+      q_organization_domains: [companyDomain],
+      per_page: Math.min(limit, 5),
+      page: 1,
+    }
+    if (jobTitles?.length) {
+      body.person_titles = jobTitles
+    }
+
     const res = await fetch(`${APOLLO_BASE}/mixed_people/search`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache', 'x-api-key': apiKey },
-      body: JSON.stringify({
-        q_organization_domains: [companyDomain],
-        person_titles: jobTitles,
-        per_page: Math.min(limit, 5),
-        page: 1,
-      }),
+      body: JSON.stringify(body),
       signal: AbortSignal.timeout(15_000),
     })
 
